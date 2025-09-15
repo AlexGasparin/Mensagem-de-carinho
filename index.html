@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mensagem Motivacional</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f2f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background-color: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+    }
+    input {
+      width: 80%;
+      padding: 10px;
+      margin: 15px 0;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+    button {
+      padding: 10px 20px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background-color: #45a049;
+    }
+    p {
+      font-size: 18px;
+      color: #2E8B57;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Mensagem Motivacional</h1>
+    <input type="text" id="nome" placeholder="Digite seu nome">
+    <button onclick="mostrarMensagem()">Enviar</button>
+    <p id="mensagem"></p>
+  </div>
+
+  <script>
+    // Exemplo: apenas algumas mensagens. Você pode expandir para 1000.
+    const mensagens = [
+      "Você é capaz de conquistar grandes coisas!",
+      "Acredite em si mesmo e siga em frente!",
+      "Cada dia é uma nova oportunidade para vencer!",
+      "Você tem força para superar qualquer desafio!",
+      "Continue firme, seu esforço vale a pena!"
+      // ... aqui você adiciona até 1000 mensagens
+    ];
+
+    function mostrarMensagem() {
+      const nome = document.getElementById('nome').value.trim();
+      if(nome === "") {
+        document.getElementById('mensagem').textContent = "Por favor, digite seu nome.";
+        return;
+      }
+      // Escolhe uma mensagem aleatória
+      const msg = mensagens[Math.floor(Math.random() * mensagens.length)];
+      document.getElementById('mensagem').textContent = `Olá, ${nome}! ${msg}`;
+    }
+  </script>
+</body>
+</html>
